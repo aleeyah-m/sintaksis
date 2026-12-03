@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Sintaksis บทที่ 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom workbook, clear and encouraging, never childish
+   IDEA: a Malay grammar exercise book (buku latihan) with tabbed worksheets and teacher's stamps
+   PICTURE: the live worksheet itself; sentence tiles you tap, split, sort and build
+   COLOUR and TYPE: deep teal ground band, white sheets, gold accent, green right, berry wrong; Sarabun throughout
+   LAYOUT: teal header with score meter, scrolling tab row, one worksheet column up to 960px */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f4,#0b1f25);--sheet:light-dark(#ffffff,#12303a);--ink:light-dark(#1f2a30,#e8f1f2);--mute:light-dark(#5d6a70,#9fb3b8);--teal:#0f4c5c;--teal2:light-dark(#0f4c5c,#7cc4d2);--gold:#e09f3e;--ok:light-dark(#2f7d5b,#6fd3a3);--okbg:light-dark(#e3f4ec,#173d31);--bad:light-dark(#9c3d54,#f08aa3);--badbg:light-dark(#f9e6eb,#43202b);--tile:light-dark(#eaf2f2,#1a3f4b);--line:light-dark(#d3e0e0,#24505d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"TH Sarabun New",Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--teal);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;color:#cfe6ea;font-size:17px}
+.meter{display:flex;align-items:center;gap:14px;margin:18px 0 20px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.meter b{font-size:22px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
+nav button{flex:none;border:0;border-radius:12px 12px 0 0;padding:10px 14px;min-height:44px;font:600 15px Sarabun,sans-serif;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--teal2)}
+nav button small{display:block;font-weight:400;font-size:13px;opacity:.85}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 60px}
+.sheet{background:var(--sheet);border-radius:18px;padding:clamp(18px,3vw,34px);box-shadow:0 1px 0 var(--line),0 10px 30px rgba(15,76,92,.08)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px;color:var(--teal2)}
+.how{color:var(--mute);margin:0 0 18px}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:15px;margin-inline-end:8px;vertical-align:middle}
+.ms{font-style:italic;font-weight:600;color:var(--teal2)}
+.th{color:var(--mute);font-size:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.t{border:2px solid transparent;background:var(--tile);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;font:italic 600 17px Sarabun,sans-serif;cursor:pointer}
+.t:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.t.sel{border-color:var(--gold)}
+.t.on{background:var(--teal);color:#fff}
+.t.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.t.no{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.gap{border:0;background:none;width:22px;min-height:44px;cursor:pointer;position:relative;padding:0}
+.gap::after{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.gap.on::after{background:var(--gold);width:4px;left:9px}
+.gap.ok::after{background:var(--ok);width:4px}.gap.no::after{background:var(--bad);width:4px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:130px;cursor:pointer;background:none;text-align:start;color:var(--ink);font:inherit}
+.bin h3{margin:0 0 6px;font-size:19px;color:var(--teal2)}
+.bin.hot{border-color:var(--gold);border-style:solid}
+.pool{background:var(--tile);border-radius:14px;padding:12px;min-height:64px}
+.pool .t{background:var(--sheet)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.o{border:2px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font:600 16px Sarabun,sans-serif;cursor:pointer}
+.o.ok{border-color:var(--ok);background:var(--okbg)}.o.no{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:10px;border-radius:12px;padding:10px 14px;font-size:16px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb b{color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 20px;min-height:46px;font:700 17px Sarabun,sans-serif;cursor:pointer;background:var(--teal);color:#fff}
+.btn.alt{background:var(--tile);color:var(--ink)}
+.res{font-weight:700;font-size:18px}
+.target{display:inline-block;background:var(--gold);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-style:normal}
+.built{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.built.ok{border-style:solid;border-color:var(--ok)}.built.no{border-style:solid;border-color:var(--bad)}
+.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--gold) 45%,transparent) 0)}
+.done{text-align:center;padding:24px 10px}
+.done strong{display:block;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--teal2)}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){body{font-size:16px}.t{font-size:16px;padding:7px 10px}}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:16px 0 0}
+.who label{font-size:14px;color:#cfe6ea;display:grid;gap:4px}
+.who input{font:16px Sarabun,sans-serif;padding:10px 12px;min-height:46px;border-radius:10px;border:2px solid transparent;background:#fff;color:#1f2a30;width:100%}
+.who input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.who input.need{border-color:var(--gold)}
+nav button.res-tab{background:var(--gold)}
+.card{border:2px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 16px}
+.card dt{color:var(--mute)}.card dd{margin:0;font-weight:700}
+.sc{width:100%;border-collapse:collapse;font-size:16px}
+.sc td,.sc th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+.sc td.n,.sc th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc tfoot td{font-weight:700;font-size:19px;border-bottom:0}
+.mini{height:8px;border-radius:99px;background:var(--tile);overflow:hidden;margin:4px 0 2px}.mini i{display:block;height:100%}
+.tot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn.send{background:var(--gold);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.steps{margin-top:18px;background:var(--tile);border-radius:14px;padding:14px 18px}.steps ol{margin:6px 0 6px;padding-inline-start:1.3em}
+.big{font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1;color:var(--teal2)}
+@media(max-width:600px){.who{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:400}}
+@media print{header nav,.actions,.note{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.modes button{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:14px;padding:10px 14px;min-height:56px;font:700 17px Sarabun,sans-serif;cursor:pointer;text-align:start}
+.modes button small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.modes button[aria-pressed=true]{background:#fff;color:var(--teal);border-color:#fff}
+.modes button[aria-pressed=true] small{color:var(--mute);opacity:1}
+.banner{border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.banner.test{background:color-mix(in srgb,var(--gold) 18%,var(--sheet))}.banner.prac{background:var(--tile)}
+.sub2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:16px}
+.q.lock .t,.q.lock .o,.q.lock .gap{cursor:default}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--badbg);color:var(--bad)}
+.fb .ans{display:block;margin-top:2px}
+@media(max-width:600px){.modes{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap">
+  <h1>แบบฝึกหัดบทที่ 8 Sintaksis</h1>
+  <p class="sub">วากยสัมพันธ์ภาษามลายู: frasa · klausa · ayat · subjek–predikat · objek · inti · pelengkap · susunan · pola ayat dasar</p>
+  <div class="modes" role="group" aria-label="โหมด">
+    <button id="m-prac" data-mode="prac">โหมดฝึกทำ<small>ทำซ้ำได้ไม่จำกัด มีคำอธิบายทุกข้อ ไม่เก็บคะแนน</small></button>
+    <button id="m-test" data-mode="test">โหมดเก็บคะแนน<small>ข้อละ 1 คะแนน ตอบได้ข้อละครั้งเดียว รวม 90 คะแนน</small></button>
+  </div>
+  <div class="who"><label>ชื่อ–นามสกุล<input id="sname" autocomplete="name" placeholder="เช่น นายอาหมัด ใจดี"></label><label>รหัสนักศึกษา<input id="sid" inputmode="numeric" placeholder="เช่น 671234567"></label></div>
+  <div class="meter"><div class="bar"><i id="bar"></i></div><b id="total">0 / 90</b></div>
+  <nav id="tabs" role="tablist"></nav>
+</div></header>
+<main><div class="wrap"><section class="sheet" id="panel" aria-live="polite"><p>กำลังโหลดแบบฝึกหัด…</p></section>
+<p class="note">ตัวอย่างประโยคส่วนใหญ่มาจากบทที่ 8 การจำแนก objek tepat / objek sipi ใช้ตามสไลด์ (กรรมที่ตามหลังกริยาทันทีเป็น objek tepat) โหมดเก็บคะแนนจำคำตอบไว้ในเบราว์เซอร์เครื่องนี้ คะแนนจะถึงอาจารย์เมื่อกดส่งใน Google ฟอร์มเท่านั้น</p>
+</div></main>
+<script>
+{
+const FF=['Frasa','Klausa','Ayat'],KB=['Klausa bebas','Klausa tak bebas'],PK=['Pelengkap','Unsur keterangan'],PL=['FN + FN','FN + FK','FN + FA','FN + FS'];
+const FN={FN:'นามวลี (FN)',FK:'กริยาวลี (FK)',FA:'คุณศัพท์วลี (FA)',FS:'บุพบทวลี (FS)'};
+const A=[
+{id:'unit',tab:'วลี อนุประโยค ประโยค',type:'choice',opts:FF,title:'กิจกรรม 1  Frasa, Klausa หรือ Ayat',how:'พิจารณาว่ามีภาคประธาน + ภาคแสดงหรือไม่ และเขียนแบบประโยคสมบูรณ์ (ตัวพิมพ์ใหญ่ + มหัพภาค) หรือไม่',
+ test:[['seorang pelajar',0,'นามวลี มีแต่คำนามกับคำบอกจำนวน ไม่มีภาคแสดง'],['ke sekolah',0,'บุพบทวลี (ke + นาม) ไม่มีภาคประธาน'],['sangat besar',0,'คุณศัพท์วลี ไม่มีภาคประธาน'],['di atas meja',0,'บุพบทวลี บอกตำแหน่ง ไม่มีภาคประธาน'],['dia sangat gembira',1,'มีประธาน dia + ภาคแสดง sangat gembira แต่เขียนแบบอนุประโยค (ไม่มีตัวพิมพ์ใหญ่/มหัพภาค)'],['mereka bermain bola sepak',1,'มีประธาน mereka + ภาคแสดง bermain bola sepak ยังไม่ใช่ประโยคสมบูรณ์'],['wanita itu ibu Ali',1,'ประธาน wanita itu + ภาคแสดงนามวลี ibu Ali'],['Saya pergi ke sekolah setiap hari.',2,'ขึ้นต้นตัวพิมพ์ใหญ่ ลงท้ายมหัพภาค ความหมายสมบูรณ์'],['Kami makan di kantin sekolah.',2,'มีประธาน + ภาคแสดง และเขียนเป็นประโยคสมบูรณ์'],['Dia tidak faham pelajaran hari ini.',2,'ประโยคปฏิเสธที่สมบูรณ์ ขึ้นต้นตัวพิมพ์ใหญ่ ลงท้ายมหัพภาค']],
+ prac:[['buku cerita',0,'นามวลี คำหลัก buku ขยายด้วย cerita'],['di dalam kelas',0,'บุพบทวลี ไม่มีภาคประธาน'],['amat rajin',0,'คุณศัพท์วลี'],['sedang menulis surat',0,'กริยาวลี ยังไม่มีภาคประธาน'],['adik menangis',1,'ประธาน adik + ภาคแสดง menangis'],['guru itu baik hati',1,'ประธาน guru itu + ภาคแสดง baik hati'],['kami ke pasar',1,'ประธาน kami + ภาคแสดงบุพบทวลี ke pasar'],['Ibu memasak di dapur.',2,'ประโยคสมบูรณ์'],['Abang saya seorang doktor.',2,'ประโยค FN + FN ที่สมบูรณ์'],['Hujan turun dengan lebat.',2,'ประโยคสมบูรณ์ มี dengan lebat เป็นส่วนขยาย']]},
+{id:'bebas',tab:'Klausa bebas',type:'choice',opts:KB,title:'กิจกรรม 2  Klausa bebas หรือ Klausa tak bebas',how:'อนุประโยคอิสระยืนเป็นประโยคได้เอง อนุประโยคไม่อิสระมักขึ้นต้นด้วยคำเชื่อมหรือ yang',
+ test:[['kita akan pergi',0,'ยืนได้เอง เป็น “Kita akan pergi.”'],['apabila adik bangun dari tidur',1,'ขึ้นต้นด้วยคำเชื่อม apabila ต้องอยู่คู่กับอนุประโยคอิสระ'],['yang berjaya memenangi peraduan menggubah bunga',1,'อนุประโยค yang ใช้ขยายนาม ยืนลำพังไม่ได้'],['pekerja itu ke seberang',0,'ประธาน pekerja itu + ภาคแสดง ke seberang ยืนได้เอง'],['kerana hujan turun dengan lebat',1,'ขึ้นต้นด้วย kerana บอกเหตุ ต้องมีอนุประโยคหลัก'],['setelah dia berjaya dalam ujian itu',1,'ขึ้นต้นด้วย setelah บอกเวลา'],['mereka bermain bola sepak',0,'ยืนได้เอง เป็น “Mereka bermain bola sepak.”'],['semasa kami sedang makan',1,'ขึ้นต้นด้วย semasa บอกเวลา ต้องมีอนุประโยคหลัก'],['dia sangat gembira',0,'ประธาน dia + ภาคแสดง sangat gembira ยืนได้เอง'],['saya membaca buku',0,'ยืนได้เอง เป็น “Saya membaca buku.”']],
+ prac:[['ayah membaca akhbar',0,'ยืนได้เอง เป็น “Ayah membaca akhbar.”'],['jika kamu rajin',1,'ขึ้นต้นด้วย jika บอกเงื่อนไข'],['sebelum matahari terbit',1,'ขึ้นต้นด้วย sebelum บอกเวลา'],['kucing itu tidur',0,'ประธาน kucing itu + ภาคแสดง tidur'],['walaupun dia sakit',1,'ขึ้นต้นด้วย walaupun บอกการขัดแย้ง'],['yang duduk di hadapan',1,'อนุประโยค yang ขยายนาม'],['bunga itu harum',0,'ยืนได้เอง เป็น “Bunga itu harum.”'],['kerana dia lapar',1,'ขึ้นต้นด้วย kerana บอกเหตุ']]},
+{id:'sp',tab:'Subjek | Predikat',type:'split',title:'กิจกรรม 3  ขีดแบ่งภาคประธานกับภาคแสดง',how:'แตะช่องว่างระหว่างคำ ตรงที่ภาคประธานจบและภาคแสดงเริ่ม แล้วกด “ส่งคำตอบ”',
+ test:[['Pelajar itu sedang menulis karangan.',2,'FK'],['Penyanyi ini sangat terkenal di negara kita.',2,'FA'],['Pelajar yang sedang menulis karangan itu menjawab tajuk kedua.',6,'FK','อนุประโยค yang sedang menulis karangan itu ขยาย pelajar จึงอยู่ในภาคประธาน'],['Adik bongsuku sedang tidur di serambi rumah.',2,'FK'],['Kelas ini bersih dan selesa.',2,'FA'],['Emaknya di Hospital Yala.',1,'FS'],['Pegawai kanan pejabat itu amat rajin dan cekap pula.',4,'FA'],['Hakim menyepak bola.',1,'FK'],['Buku itu untuk adik saya.',2,'FS'],['Abang saya seorang jurutera.',2,'FN']],
+ prac:[['Kucing itu sedang tidur.',2,'FK'],['Rumah nenek di tepi sungai.',2,'FS'],['Bunga mawar itu sangat harum.',3,'FA'],['Ayah saya seorang petani.',2,'FN'],['Murid-murid yang rajin itu lulus peperiksaan.',4,'FK','yang rajin itu ขยาย murid-murid จึงอยู่ในภาคประธาน'],['Mereka ke kantin.',1,'FS'],['Kereta baharu abang berwarna merah.',3,'FK','baharu และ abang ขยาย kereta'],['Guru besar sekolah kami sangat tegas.',4,'FA','guru besar sekolah kami เป็นนามวลีเดียวกัน']]},
+{id:'inti',tab:'Inti',type:'pick',title:'กิจกรรม 4  หาคำหลัก (inti) ของวลี',how:'แตะคำที่เป็นแกนความหมายของวลี แล้วกด “ส่งคำตอบ”',
+ test:[['pelajar itu',0,'นามวลี'],['sedang makan nasi',1,'กริยาวลี'],['sangat besar',1,'คุณศัพท์วลี'],['rumah batu itu',0,'นามวลี'],['belum menjawab surat',1,'กริยาวลี'],['amat rajin',1,'คุณศัพท์วลี'],['pelajar yang rajin itu',0,'นามวลี'],['orang Melayu',0,'นามวลี'],['cantik sekali',0,'คุณศัพท์วลี'],['belajar dengan tekun',0,'กริยาวลี']],
+ prac:[['kereta merah itu',0,'นามวลี'],['sedang membaca buku',1,'กริยาวลี'],['sangat tinggi',1,'คุณศัพท์วลี'],['kawan baik saya',0,'นามวลี'],['tidak datang',1,'กริยาวลี'],['cantik betul',0,'คุณศัพท์วลี'],['buku sejarah',0,'นามวลี'],['akan pergi',1,'กริยาวลี']]},
+{id:'objek',tab:'Objek',type:'label',title:'กิจกรรม 5  Objek tepat หรือ Objek sipi',how:'แตะกรรมที่ขีดเส้นใต้เพื่อสลับป้าย ? → tepat → sipi แล้วกด “ส่งคำตอบ” (คะแนนนับตามจำนวนกรรม)',
+ why:'กรรมที่ตามหลังสกรรมกริยาทันทีเป็น objek tepat (เป็นประธานประโยคกรรมวาจกได้) กรรมตัวที่สองเป็น objek sipi ประโยคที่มีกรรมตัวเดียว กรรมนั้นเป็น objek tepat',
+ test:[['Ali membelikan',['adiknya','tepat'],['sehelai baju.','sipi']],['Ibu memasakkan',['ayah','tepat'],['makanan.','sipi']],['Kakak menjahitkan',['saya','tepat'],['sehelai seluar.','sipi']],['Abang membeli',['baju.','tepat']],['Ayah menasihati',['anak-anaknya.','tepat']],['Emak membelikan',['adik','tepat'],['baju baru.','sipi']]],
+ prac:[['Pak Cik membelikan',['anaknya','tepat'],['sebuah basikal.','sipi']],['Kakak mengambilkan',['adik','tepat'],['segelas air.','sipi']],['Ali menulis',['surat.','tepat']],['Guru membacakan',['murid-murid','tepat'],['sebuah cerita.','sipi']],['Kakak membeli',['buku baharu.','tepat']]]},
+{id:'pel',tab:'Pelengkap / Keterangan',type:'choice',opts:PK,title:'กิจกรรม 6  Pelengkap หรือ Unsur keterangan',how:'ส่วนที่ไฮไลต์คืออะไร ลองตัดออก ถ้าประโยคยังสมบูรณ์คือ unsur keterangan ถ้าขาดความหมายคือ pelengkap',
+ test:[['Saya berasal |dari Thailand|.',0,'ตัดออกเหลือ *Saya berasal. ขาดความหมาย'],['Ramai wanita bekerja |di kilang|.',1,'ตัดออกเหลือ Ramai wanita bekerja. ยังสมบูรณ์'],['Kelas ini terdiri |daripada 30 orang pelajar|.',0,'ตัดออกเหลือ *Kelas ini terdiri. ขาดความหมาย'],['Dia berjalan |dengan cepat|.',1,'ตัดออกเหลือ Dia berjalan. ยังสมบูรณ์'],['Kesihatan saya beransur |baik|.',0,'*Kesihatan saya beransur. ไม่สมบูรณ์ baik เป็นส่วนเติมเต็มคุณศัพท์'],['Pelancong itu tiba |malam tadi|.',1,'ตัดออกเหลือ Pelancong itu tiba. ยังสมบูรณ์'],['Rumah kawan saya beratapkan |bertam|.',0,'beratapkan ต้องบอกว่ามุงด้วยอะไร bertam เป็นส่วนเติมเต็มคำนาม'],['Kuliah itu tamat |pada pukul 4.30 petang|.',1,'ตัดออกเหลือ Kuliah itu tamat. ยังสมบูรณ์'],['Dia menjadi |guru|.',0,'ตัดออกเหลือ *Dia menjadi. ขาดความหมาย'],['Adik tidur |di dalam bilik|.',1,'ตัดออกเหลือ Adik tidur. ยังสมบูรณ์']],
+ prac:[['Baju itu berwarna |merah|.',0,'*Baju itu berwarna. ขาดความหมาย'],['Kami makan |di kantin|.',1,'Kami makan. ยังสมบูรณ์'],['Rumah itu bertiang |batu|.',0,'bertiang ต้องบอกว่าเสาทำจากอะไร'],['Adik menangis |dengan kuat|.',1,'Adik menangis. ยังสมบูรณ์'],['Anaknya menjadi |doktor|.',0,'*Anaknya menjadi. ขาดความหมาย'],['Mereka datang |pada waktu pagi|.',1,'Mereka datang. ยังสมบูรณ์'],['Kampung itu terletak |di tepi pantai|.',0,'*Kampung itu terletak. ขาดความหมาย'],['Ayah pulang |dari pejabat|.',1,'Ayah pulang. ยังสมบูรณ์']]},
+{id:'song',tab:'Susunan songsang',type:'build',title:'กิจกรรม 7  เปลี่ยนเป็นประโยคเรียงผกผัน',how:'แตะชิ้นส่วนเรียงเป็นประโยคผกผัน (ภาคแสดงขึ้นก่อน ขึ้นต้นตัวพิมพ์ใหญ่ ตามด้วยจุลภาค แล้วภาคประธานลงท้ายมหัพภาค) แตะชิ้นที่วางแล้วเพื่อเอาออก แล้วกด “ส่งคำตอบ”',
+ test:[['Adik bongsuku sedang tidur di serambi rumah.',['Sedang tidur di serambi rumah,','adik bongsuku.','sedang tidur di serambi rumah','Adik bongsuku'],[0,1]],['Ali guru sementara di sekolah itu.',['Ali.','Guru sementara di sekolah itu,','Guru sementara di sekolah itu.','Ali,'],[1,0]],['Pegawai kanan pejabat itu amat rajin dan cekap pula.',['pegawai kanan pejabat itu.','Amat rajin dan cekap pula','Amat rajin dan cekap pula,','Pegawai kanan pejabat itu,'],[2,0]],['Pelajar itu lulus peperiksaan.',['Lulus peperiksaan,','pelajar itu.','Pelajar itu,','lulus peperiksaan.'],[0,1]],['Penyanyi ini sangat terkenal di negara kita.',['penyanyi ini.','Sangat terkenal di negara kita,','Penyanyi ini,','sangat terkenal di negara kita.'],[1,0]],['Kelas ini bersih dan selesa.',['Bersih dan selesa','kelas ini.','Bersih dan selesa,','Kelas ini,'],[2,1]],['Abang Lukman doktor gigi.',['Doktor gigi,','Abang Lukman.','Abang Lukman,','doktor gigi.'],[0,1]],['Hakim menyepak bola.',['Hakim.','Menyepak bola','Menyepak bola,','Hakim,'],[2,0]],['Emaknya di Hospital Yala.',['emaknya.','Di Hospital Yala,','Emaknya,','di Hospital Yala.'],[1,0]],['Buku ini bagus betul.',['Buku ini,','bagus betul.','Bagus betul,','buku ini.'],[2,3]]],
+ prac:[['Kucing itu sedang tidur.',['Sedang tidur,','kucing itu.','Kucing itu,','sedang tidur'],[0,1]],['Bunga itu sangat harum.',['bunga itu.','Sangat harum','Sangat harum,','Bunga itu.'],[2,0]],['Rumah nenek di tepi sungai.',['Di tepi sungai,','rumah nenek.','Rumah nenek,','di tepi sungai.'],[0,1]],['Ayah saya seorang petani.',['ayah saya.','Seorang petani,','Seorang petani.','Ayah saya,'],[1,0]],['Mereka bermain bola sepak.',['Bermain bola sepak,','Mereka.','mereka.','bermain bola sepak,'],[0,2]]]},
+{id:'pola',tab:'Pola ayat dasar',type:'choice',opts:PL,title:'กิจกรรม 8  ระบุโครงสร้างประโยคพื้นฐาน',how:'ภาคประธานเป็นนามวลี (FN) เสมอ ดูว่าภาคแสดงเป็นวลีชนิดใด',
+ test:[['Sofia guru sekolah.',0,'guru sekolah เป็นนามวลี'],['Padi menguning.',1,'menguning เป็นคำกริยา'],['Buku ini bagus betul.',2,'bagus betul เป็นคุณศัพท์วลี'],['Berita itu tentang tsunami.',3,'tentang tsunami เป็นบุพบทวลี'],['Guru itu menerangkan pelajaran dengan jelas.',1,'menerangkan pelajaran dengan jelas เป็นกริยาวลี'],['Peristiwa itu amat menyedihkan.',2,'amat menyedihkan เป็นคุณศัพท์วลี'],['Aminah ke Pattani.',3,'ke Pattani เป็นบุพบทวลี'],['Dia pegawai bank.',0,'pegawai bank เป็นนามวลี'],['Mesyuarat itu pada hari Isnin.',3,'pada hari Isnin เป็นบุพบทวลี'],['Kami pergi ke perpustakaan.',1,'pergi ke perpustakaan เป็นกริยาวลี มีบุพบทวลีเป็นส่วนขยาย']],
+ prac:[['Kucing itu sedang tidur.',1,'sedang tidur เป็นกริยาวลี'],['Bunga itu sangat harum.',2,'sangat harum เป็นคุณศัพท์วลี'],['Ayah saya seorang petani.',0,'seorang petani เป็นนามวลี'],['Rumah nenek di tepi sungai.',3,'di tepi sungai เป็นบุพบทวลี'],['Hadiah ini untuk ibu.',3,'untuk ibu เป็นบุพบทวลี'],['Mereka pelajar tahun satu.',0,'pelajar tahun satu เป็นนามวลี'],['Air sungai itu jernih.',2,'jernih เป็นคำคุณศัพท์'],['Adik menangis.',1,'menangis เป็นคำกริยา']]},
+{id:'bina',tab:'สร้างประโยค',type:'maker',title:'กิจกรรม 9  สร้างประโยคตามโครงสร้างที่กำหนด',how:'เลือกภาคประธาน 1 ชิ้น และภาคแสดง 1 ชิ้น ให้ได้โครงสร้างตามป้ายสีทอง แล้วกด “ส่งคำตอบ”',
+ subj:['Abang Lukman','Kelas ini','Adik','Mesyuarat itu','Hakim','Aminah','Berita itu'],
+ pred:[['doktor gigi.','FN'],['sedang membaca buku.','FK'],['bersih dan selesa.','FA'],['pada hari Isnin.','FS'],['menyepak bola.','FK'],['sangat cerdik.','FA'],['seorang pendidik.','FN'],['di Hospital Yala.','FS'],['guru sekolah.','FN'],['amat menyedihkan.','FA'],['tentang tsunami.','FS'],['pergi ke Pattani.','FK']],
+ test:['FN + FS','FN + FA','FN + FN','FN + FK','FN + FA','FN + FS','FN + FK','FN + FN','FN + FS','FN + FA'],
+ prac:['FN + FK','FN + FA','FN + FN','FN + FS','FN + FA','FN + FK']}
+];
+const $=q=>document.querySelector(q),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words=t=>t.split(' ');
+const KEY='sx8-test-v2';
+let mode='prac',cur=A[0].id,sel={};
+const T={},P={};A.forEach(a=>{T[a.id]={};P[a.id]={}});
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');A.forEach(a=>{if(saved[a.id])T[a.id]=saved[a.id]})}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(_){}};
+const items=a=>a[mode];
+const pts=(a,it)=>a.type==='label'?it.filter(Array.isArray).length:1;
+const size=a=>a.test.reduce((n,it)=>n+pts(a,it),0);
+function correct(a,it,ans){if(ans==null)return 0;
+ switch(a.type){case'choice':case'split':case'pick':return ans===it[1]?1:0;
+ case'label':return it.reduce((n,p,k)=>n+(Array.isArray(p)&&ans[k]===p[1]?1:0),0);
+ case'build':return ans.join()===it[2].join()?1:0;
+ case'maker':return ans.s!=null&&ans.p!=null&&'FN + '+a.pred[ans.p][1]===it?1:0}}
+const score=a=>a.test.reduce((n,it,i)=>n+(T[a.id][i]&&T[a.id][i].done?correct(a,it,T[a.id][i].ans):0),0);
+const done=a=>a.test.filter((_,i)=>T[a.id][i]&&T[a.id][i].done).length;
+const lvl=p=>p>=80?['ดีมาก','var(--ok)']:p>=70?['ดี','var(--teal2)']:p>=60?['พอใช้','var(--gold)']:['ควรทบทวน','var(--bad)'];
+const pc=a=>Math.round(score(a)/size(a)*100);
+function why(a,it){switch(a.type){
+ case'choice':return it[2];
+ case'split':{const w=words(it[0]);return `ภาคประธาน: ${w.slice(0,it[1]).join(' ')} | ภาคแสดง: ${w.slice(it[1]).join(' ')} (${FN[it[2]]})${it[3]?' · '+it[3]:''}`}
+ case'pick':{const w=words(it[0]);return `${it[2]} คำหลักคือ ${w[it[1]]} ส่วน ${w.filter((_,k)=>k!==it[1]).join(', ')} ทำหน้าที่ขยายหรือเสริมความหมาย`}
+ case'label':return it.filter(Array.isArray).map(p=>`${p[0].replace(/\.$/,'')} = objek ${p[1]}`).join(' · ')+'. '+a.why;
+ case'build':return `ประโยคผกผัน: ${it[2].map(k=>it[1][k]).join(' ')} ภาคแสดงขึ้นก่อนด้วยตัวพิมพ์ใหญ่และตามด้วยจุลภาค ภาคประธานลงท้ายด้วยมหัพภาค (ชื่อเฉพาะคงตัวพิมพ์ใหญ่)`;
+ case'maker':{const k=it.slice(5);const ex=a.pred.filter(p=>p[1]===k).map(p=>p[0]).join(' / ');return `ภาคแสดงต้องเป็น${FN[k]} เช่น ${ex}`}}}
+const N=i=>`<span class="num">${i+1}</span>`;
+function ui(a,it,i,s){const ans=s.ans,lock=s.done,key=a.id+':'+i;
+ const res=s.done?(correct(a,it,ans)===pts(a,it)?'ok':'no'):'';
+ const mark=(cond,good)=>lock?(good?' ok':(cond?' no':'')):(cond?' on':'');
+ switch(a.type){
+ case'choice':{const txt=esc(it[0]).replace(/\|(.+?)\|/,'<span class="hl">$1</span>');
+  const tr=s.tried||[];return `<span class="ms">${txt}</span><div class="opts">${a.opts.map((o,k)=>`<button class="o${lock&&k===it[1]?' ok':''}${(lock&&ans===k&&k!==it[1])||tr.includes(k)?' no':''}" data-ch="${i}:${k}" ${lock||tr.includes(k)?'disabled':''}>${esc(o)}</button>`).join('')}</div>`}
+ case'split':{const w=words(it[0]);return `<div class="tiles" style="gap:0">${w.map((t,k)=>(k?`<button class="gap${ans===k?(lock?(k===it[1]?' ok':' no'):' on'):''}${lock&&ans!==k&&k===it[1]&&res==='no'?' ok':''}" data-gap="${i}:${k}" aria-label="แบ่งก่อน ${esc(t)}" ${lock?'disabled':''}></button>`:'')+`<span class="ms" style="padding:8px 2px">${esc(t)}</span>`).join('')}</div>`}
+ case'pick':return `<span class="th">${it[2]}</span><div class="tiles">${words(it[0]).map((t,k)=>`<button class="t${lock?(k===it[1]?' ok':(ans===k?' no':'')):(ans===k?' on':'')}" data-pick="${i}:${k}" ${lock?'disabled':''}>${esc(t)}</button>`).join('')}</div>`;
+ case'label':{const v=ans||{};return `<div class="tiles">${it.map((p,k)=>{if(!Array.isArray(p))return `<span class="ms">${esc(p)}</span>`;const x=v[k]||'?';const c=lock?(x===p[1]?' ok':' no'):(x!=='?'?' on':'');return `<button class="t${c}" data-lab="${i}:${k}" style="text-decoration:underline" ${lock?'disabled':''}>${esc(p[0])} <span style="font-style:normal">[${x}]</span></button>`}).join('')}</div>`}
+ case'build':{const b=ans||[];return `<span class="th">susunan biasa:</span> <span class="ms">${esc(it[0])}</span><div class="built${lock?' '+res:''}">${b.length?b.map((k,j)=>`<button class="t on" data-unb="${i}:${j}" ${lock?'disabled':''}>${esc(it[1][k])}</button>`).join(''):'<span class="th" style="padding:8px">วางชิ้นส่วนที่นี่</span>'}</div>${lock?'':`<div class="tiles">${it[1].map((c,k)=>b.includes(k)?'':`<button class="t" data-bld="${i}:${k}">${esc(c)}</button>`).join('')}</div>`}`}
+ case'maker':{const v=ans||{};return `<span class="target">${it}</span><div class="tiles"><span class="th">Subjek:</span>${a.subj.map((x,k)=>`<button class="t${v.s===k?(lock?' ok':' on'):''}" data-ms="${i}:${k}" ${lock?'disabled':''}>${esc(x)}</button>`).join('')}</div><div class="tiles"><span class="th">Predikat:</span>${a.pred.map((x,k)=>`<button class="t${v.p===k?(lock?(res==='ok'?' ok':' no'):' on'):''}" data-mp="${i}:${k}" ${lock?'disabled':''}>${esc(x[0])}</button>`).join('')}</div>${v.s!=null||v.p!=null?`<div class="th" style="margin-top:6px">ประโยคของคุณ: <b class="ms">${v.s!=null?esc(a.subj[v.s]):'…'} ${v.p!=null?esc(a.pred[v.p][0]):'…'}</b></div>`:''}`}}}
+function ready(a,ans){if(ans==null)return false;
+ if(a.type==='build')return ans.length>=2;if(a.type==='maker')return ans.s!=null&&ans.p!=null;
+ if(a.type==='label')return Object.keys(ans).length>0;return true}
+function itemHTML(a,it,i){const S=(mode==='test'?T:P)[a.id],s=S[i]||{};const c=s.done?correct(a,it,s.ans):0,full=pts(a,it);
+ let fb='',act='';
+ if(s.done){const ok=c===full;fb=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'ถูกต้อง':(a.type==='label'&&c?`ถูก ${c} จาก ${full}`:'ยังไม่ถูก')}</b><span class="ans">${esc(why(a,it))}</span></div>`;
+  if(mode==='prac'&&!ok)act=`<div class="sub2"><button class="btn sm alt" data-retry="${i}">ทำข้อนี้ใหม่</button></div>`;
+  if(mode==='prac'&&ok)act=`<div class="sub2"><button class="btn sm alt" data-retry="${i}">ทำข้อนี้ใหม่</button></div>`}
+ else{if(s.wrong)fb=`<div class="fb no"><b>ยังไม่ถูก ลองใหม่อีกครั้ง</b> (ผิดไปแล้ว ${s.wrong} ครั้ง)<span class="ans">คำใบ้: ${esc(a.how)}</span></div>`;
+ if(a.type!=='choice'||s.wrong)act=`<div class="sub2">${a.type!=='choice'?`<button class="btn sm" data-sub="${i}" ${ready(a,s.ans)?'':'disabled style="opacity:.5"'}>ส่งคำตอบ</button>`:''}${mode==='test'&&a.type!=='choice'?'<span class="th">ส่งแล้วแก้ไม่ได้</span>':''}${mode==='prac'&&s.wrong?`<button class="btn sm alt" data-show="${i}">ดูเฉลยและคำอธิบาย</button>`:''}</div>`}
+ const tag=!s.done&&s.wrong?`<span class="tag no">ผิด ${s.wrong} ครั้ง</span>`:s.done?`<span class="tag ${c===full?'ok':'no'}">${mode==='test'?c+'/'+full+' คะแนน':(c===full?(s.wrong?'ถูก (ลอง '+(s.wrong+1)+' ครั้ง)':'ถูกตั้งแต่ครั้งแรก'):'ดูเฉลยแล้ว')}</span>`:'';
+ return `<div class="q${s.done?' lock':''}">${N(i)}${tag}${ui(a,it,i,s)}${act}${fb}</div>`}
+function tabs(){const tot=A.reduce((n,a)=>n+size(a),0),got=A.reduce((n,a)=>n+score(a),0);
+ $('#tabs').innerHTML=A.map((a,i)=>{const sub=mode==='test'?`${score(a)} / ${size(a)} · ทำแล้ว ${done(a)}/${a.test.length}`:`ฝึก ${items(a).length} ข้อ`;return `<button role="tab" aria-selected="${a.id===cur}" data-tab="${a.id}">${i+1}. ${esc(a.tab)}<small>${sub}</small></button>`}).join('')+(mode==='test'?`<button role="tab" class="res-tab" aria-selected="${cur==='result'}" data-tab="result">สรุปคะแนน<small>ส่งคะแนนให้อาจารย์</small></button>`:'');
+ if(mode==='test'){$('#total').textContent=`${got} / ${tot}`;$('#bar').style.width=(got/tot*100)+'%'}
+ else{const pd=A.reduce((n,a)=>n+items(a).filter((it,i)=>P[a.id][i]&&P[a.id][i].done&&correct(a,it,P[a.id][i].ans)===pts(a,it)).length,0),pt=A.reduce((n,a)=>n+items(a).length,0);$('#total').textContent=`ฝึกถูก ${pd} / ${pt} ข้อ`;$('#bar').style.width=(pd/pt*100)+'%'}
+ $('#m-prac').setAttribute('aria-pressed',mode==='prac');$('#m-test').setAttribute('aria-pressed',mode==='test')}
+function render(){if(cur==='result'&&mode==='test')return result();if(cur==='result')cur=A[0].id;
+ const a=A.find(v=>v.id===cur),k=A.indexOf(a);
+ const ban=mode==='test'?`<div class="banner test"><b>โหมดเก็บคะแนน</b> · ตอบได้ข้อละครั้งเดียว ${a.type==='choice'?'แตะตัวเลือกแล้วระบบบันทึกทันที':'กด “ส่งคำตอบ” แล้วแก้ไม่ได้'} · ทำแล้ว ${done(a)}/${a.test.length} ข้อ ได้ ${score(a)}/${size(a)} คะแนน</div>`:`<div class="banner prac"><b>โหมดฝึกทำ</b> · ตอบผิดได้ลองใหม่จนกว่าจะถูก หรือกด “ดูเฉลยและคำอธิบาย” ทุกข้อมีคำอธิบาย ข้อในโหมดนี้ต่างจากข้อเก็บคะแนน</div>`;
+ $('#panel').innerHTML=`<h2>${esc(a.title)}</h2><p class="how">${esc(a.how)}</p>${ban}${items(a).map((it,i)=>itemHTML(a,it,i)).join('')}<div class="actions">${mode==='prac'?`<button class="btn alt" data-act="reset">ฝึกชุดนี้ใหม่ทั้งหมด</button>`:''}<button class="btn alt" data-act="next" style="margin-inline-start:auto">${k<A.length-1?'กิจกรรมถัดไป →':(mode==='test'?'ดูสรุปคะแนน →':'ไปทำแบบเก็บคะแนน →')}</button></div>`;
+ tabs()}
+const FORM='https://docs.google.com/forms/d/1VA35bmfKmnoLBcSY7-cbJQoQetU9TKqteYihDudldws/viewform';
+const ENT={n:39542213,i:745789526,a:[1920906910,1032861464,2022870517,922628189,429109067,754336917,1108659878,1828514493,238610157],t:1347695324};
+function who(){return{n:$('#sname').value.trim(),i:$('#sid').value.trim()}}
+function today(){const d=new Date();return d.toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}
+function summary(){const w=who(),tot=A.reduce((n,a)=>n+size(a),0),got=A.reduce((n,a)=>n+score(a),0),p=Math.round(got/tot*100);
+ return{w,tot,got,pct:p,text:['แบบฝึกหัดบทที่ 8 Sintaksis','ชื่อ: '+(w.n||'-'),'รหัส: '+(w.i||'-'),'วันที่: '+today(),...A.map((a,i)=>`${i+1}. ${a.tab}: ${score(a)}/${size(a)} (${pc(a)}%) ${lvl(pc(a))[0]}`),`รวม: ${got}/${tot} (${p}%) ${lvl(p)[0]}`].join('\n')}}
+function formUrl(r){const q=[['usp','pp_url'],['entry.'+ENT.n,r.w.n],['entry.'+ENT.i,r.w.i],...A.map((a,k)=>['entry.'+ENT.a[k],String(score(a))]),['entry.'+ENT.t,`${r.got}/${r.tot} (${r.pct}%) ${lvl(r.pct)[0]}`]];return FORM+'?'+q.map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')}
+function result(){const r=summary(),left=A.reduce((n,a)=>n+a.test.length-done(a),0);
+ $('#panel').innerHTML=`<h2>สรุปคะแนน</h2><p class="how">ตรวจชื่อและรหัสให้ถูกต้อง แล้วกด “ส่งคะแนนให้อาจารย์”</p>${left?`<div class="banner test">ยังไม่ได้ทำอีก <b>${left}</b> ข้อ ข้อที่ไม่ได้ทำนับเป็น 0 คะแนน</div>`:''}
+ <div class="card"><dl><dt>ชื่อ–นามสกุล</dt><dd>${r.w.n?esc(r.w.n):'<span style="color:var(--bad)">ยังไม่ได้กรอก</span>'}</dd><dt>รหัสนักศึกษา</dt><dd>${r.w.i?esc(r.w.i):'<span style="color:var(--bad)">ยังไม่ได้กรอก</span>'}</dd><dt>วันที่</dt><dd>${esc(today())}</dd></dl>
+ <table class="sc stack"><thead><tr><th>กิจกรรม</th><th class="n">คะแนน</th><th class="n">ร้อยละ</th><th style="width:30%">ผลการประเมิน</th></tr></thead><tbody>${A.map((a,i)=>{const p=pc(a),L=lvl(p);return `<tr><td>${i+1}. ${esc(a.tab)}</td><td class="n">${score(a)} / ${size(a)}</td><td class="n">${p}%</td><td><div class="mini"><i style="width:${p}%;background:${L[1]}"></i></div><span style="color:${L[1]};font-weight:700">${L[0]}</span></td></tr>`}).join('')}</tbody>
+ <tfoot><tr><td>รวม</td><td class="n">${r.got} / ${r.tot}</td><td class="n">${r.pct}%</td><td style="color:${lvl(r.pct)[1]}">${lvl(r.pct)[0]}</td></tr></tfoot></table>
+ <div class="tot"><span class="big">${r.pct}%</span><div><b>ผลรวม: ${lvl(r.pct)[0]}</b><br><span class="th">${(()=>{const w=A.filter(a=>pc(a)<60);return w.length?'กิจกรรมที่ควรทบทวน (ฝึกในโหมดฝึกทำได้): '+w.map(a=>(A.indexOf(a)+1)+'. '+esc(a.tab)).join(', '):'ผ่านเกณฑ์ร้อยละ 60 ทุกกิจกรรม'})()}</span></div></div>
+ <p class="th" style="margin:10px 0 0">เกณฑ์: ร้อยละ 80 ขึ้นไป ดีมาก · 70–79 ดี · 60–69 พอใช้ · ต่ำกว่า 60 ควรทบทวน</p></div>
+ <div class="actions">${r.w.n&&r.w.i?`<a class="btn send" href="${esc(formUrl(r))}" target="_blank" rel="noopener">ส่งคะแนนให้อาจารย์ ↗</a>`:`<button class="btn send" data-act="need">ส่งคะแนนให้อาจารย์ ↗</button>`}<button class="btn alt" data-act="copy">คัดลอกผลคะแนน</button><span class="res" id="copied"></span></div>
+ <div class="steps"><b>วิธีส่งคะแนน</b><ol><li>ทำให้ครบทุกกิจกรรม แล้วกรอกชื่อและรหัสด้านบน</li><li>กด “ส่งคะแนนให้อาจารย์” ระบบจะเปิด Google ฟอร์มที่กรอกคะแนนไว้ให้แล้ว</li><li>ลงชื่อเข้าใช้ด้วยบัญชี Google ของมหาวิทยาลัย (@yru.ac.th) แล้วกด <b>ส่ง</b> ในฟอร์ม</li></ol></div>`;tabs()}
+function go(id){cur=id;render();$('#panel').scrollIntoView({block:'start',behavior:'smooth'})}
+function setMode(m){mode=m;if(cur==='result'&&m==='prac')cur=A[0].id;render()}
+document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){cur=b.dataset.tab;render()}});
+function need(){const r=summary(),m=$('#copied');m.textContent='กรุณากรอกชื่อและรหัสด้านบนก่อน';$('#sname').classList.toggle('need',!r.w.n);$('#sid').classList.toggle('need',!r.w.i);$('#'+(!r.w.n?'sname':'sid')).focus()}
+$('#panel').addEventListener('click',e=>{const d=e.target.closest('button');if(!d||d.disabled)return;const D=d.dataset,ij=v=>v.split(':').map(Number);
+ if(D.act==='need')return need();
+ if(D.act==='copy'){const r=summary(),m=$('#copied');if(!r.w.n||!r.w.i)return need();try{navigator.clipboard.writeText(r.text).then(()=>m.textContent='คัดลอกแล้ว',()=>m.textContent='คัดลอกไม่ได้ กรุณาจับภาพหน้าจอแทน')}catch(_){m.textContent='คัดลอกไม่ได้ กรุณาจับภาพหน้าจอแทน'}return}
+ if(cur==='result')return;
+ const a=A.find(v=>v.id===cur),S=(mode==='test'?T:P)[a.id],its=items(a);
+ if(D.act==='next'){const k=A.indexOf(a);if(k<A.length-1)return go(A[k+1].id);if(mode==='test')return go('result');mode='test';return go(A[0].id)}
+ if(D.act==='reset'){P[a.id]={};return render()}
+ if(D.retry!=null){S[+D.retry]={};return render()}
+ const st=i=>S[i]=S[i]||{};
+ const fin=(i,s)=>{if(mode==='prac'&&correct(a,its[i],s.ans)!==pts(a,its[i])){s.wrong=(s.wrong||0)+1;return render()}s.done=true;if(mode==='test')save();render()};
+ if(D.show!=null){const s=st(+D.show);s.done=true;return render()}
+ if(D.sub!=null){const i=+D.sub,s=st(i);if(!ready(a,s.ans)||s.done)return;return fin(i,s)}
+ if(D.ch){const[i,k]=ij(D.ch),s=st(i);if(s.done)return;s.ans=k;if(mode==='prac'&&k!==its[i][1]){s.tried=[...(s.tried||[]),k];s.wrong=(s.wrong||0)+1;return render()}s.done=true;if(mode==='test')save();return render()}
+ let i;
+ if(D.gap){const v=ij(D.gap);i=v[0];if(st(i).done)return;S[i].ans=v[1]}
+ else if(D.pick){const v=ij(D.pick);i=v[0];if(st(i).done)return;S[i].ans=v[1]}
+ else if(D.lab){const v=ij(D.lab);i=v[0];if(st(i).done)return;const o=['?','tepat','sipi'];S[i].ans=S[i].ans||{};const nx=o[(o.indexOf(S[i].ans[v[1]]||'?')+1)%3];if(nx==='?')delete S[i].ans[v[1]];else S[i].ans[v[1]]=nx}
+ else if(D.bld){const v=ij(D.bld);i=v[0];if(st(i).done)return;(S[i].ans=S[i].ans||[]).push(v[1])}
+ else if(D.unb){const v=ij(D.unb);i=v[0];if(st(i).done)return;S[i].ans.splice(v[1],1)}
+ else if(D.ms){const v=ij(D.ms);i=v[0];if(st(i).done)return;S[i].ans={...(S[i].ans||{}),s:v[1]}}
+ else if(D.mp){const v=ij(D.mp);i=v[0];if(st(i).done)return;S[i].ans={...(S[i].ans||{}),p:v[1]}}
+ render()});
+['sname','sid'].forEach(id=>{const el=$('#'+id);try{el.value=localStorage.getItem('sx8-'+id)||''}catch(_){}
+ el.addEventListener('input',()=>{el.classList.remove('need');try{localStorage.setItem('sx8-'+id,el.value)}catch(_){}if(cur==='result')result()})});
+render();
+}
+</script>
+</body>
+</html>
